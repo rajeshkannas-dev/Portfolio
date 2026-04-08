@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 255 252 247;
+  --surface: 255 255 255;
+  --text: 20 20 20;
+  --muted: 100 116 139;
+  --border: 235 230 220;
+  --brand: 245 124 0;
+  --brand2: 255 167 38;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: rgb(var(--text));
+  background: radial-gradient(1200px 500px at 20% 10%, rgba(245, 124, 0, 0.12), transparent 60%),
+    radial-gradient(900px 450px at 85% 25%, rgba(255, 167, 38, 0.12), transparent 60%),
+    rgb(var(--bg));
+}
+
+::selection {
+  background: rgba(245, 124, 0, 0.25);
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  .section {
+    @apply py-16 sm:py-20;
+  }
+
+  .card {
+    @apply rounded-xl2 border border-border bg-surface shadow-soft;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-2 rounded-full border border-border bg-white/70 px-3 py-1 text-sm text-muted backdrop-blur;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand text-white hover:opacity-95 active:opacity-90;
+  }
+
+  .btn-secondary {
+    @apply btn border border-border bg-white/70 text-text hover:bg-white;
+  }
+
+  .link {
+    @apply text-text/80 hover:text-text;
+  }
+}
+
